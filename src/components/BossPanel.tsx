@@ -38,7 +38,8 @@ export default function BossPanel({ bot, media, hp, maxHp, hitSignal, objectiveL
         id="boss-anchor"
         className={cn('relative w-[100px] h-[100px] sm:w-[150px] sm:h-[150px] transition-transform', hit && 'boss-hit')}
       >
-        <HoloFrame media={media} mode="anim" className="w-full h-full" fancy={false}>
+        {/* статичный геройский портрет: босс не танцует во время боя */}
+        <HoloFrame media={media} mode="art" className="w-full h-full" fancy={false}>
           <div className="holo-sheen" />
           {hit && <div className="absolute inset-0 z-10 bg-white/70 mix-blend-screen rounded-[1.1rem]" />}
         </HoloFrame>

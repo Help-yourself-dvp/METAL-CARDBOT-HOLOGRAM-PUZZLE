@@ -35,7 +35,7 @@ export function StartModal({ manifest, difficulty, onDifficulty, level, onLevel,
           <div className="font-display text-lg sm:text-xl text-cyan-200 tracking-[0.3em] mt-1">ОХОТНИКИ ЗА КАРТАМИ</div>
 
           <div className="my-4 mx-auto w-40 h-40 sm:w-48 sm:h-48">
-            <HoloFrame media={media} mode="anim" className="w-full h-full" />
+            <HoloFrame media={media} mode="art" className="w-full h-full" />
           </div>
           <div className="text-sm font-black text-white">
             Твой напарник на уровне {level}: <span style={{ color: partner.color }}>{partner.name}</span>
@@ -146,7 +146,7 @@ export function AlbumModal({ manifest, unlockedBots, onOpen, onClose }: {
                 onClick={() => open && onOpen(b.id)}
                 className={cn('relative aspect-[3/4] rounded-xl overflow-hidden transition-transform', open ? 'hover:scale-105' : 'cursor-not-allowed')}
               >
-                <HoloFrame media={media} mode={open ? 'anim' : 'art'} fancy={open} className="w-full h-full">
+                <HoloFrame media={media} mode="art" fancy={open} className="w-full h-full">
                   {!open && <div className="absolute inset-0 z-10 bg-black/78 backdrop-blur-[3px] grid place-items-center text-3xl">🔒</div>}
                 </HoloFrame>
                 <div className="absolute bottom-0 inset-x-0 z-10 bg-black/65 text-[10px] font-black text-white py-0.5 text-center">
@@ -170,12 +170,13 @@ export function CardModal({ manifest, bot, onClose, isNew, onNext }: {
   onNext?: () => void
 }) {
   const media = mediaFor(manifest, bot)
-  const [mode, setMode] = useState<'art' | 'anim'>('anim')
+  const [mode, setMode] = useState<'art' | 'anim'>('art')
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
   const ref = useRef<HTMLDivElement>(null)
 
   const canAnim = Boolean(media.anim || media.gif)
-  useEffect(() => { setMode(canAnim ? 'anim' : 'art') }, [bot.id, canAnim])
+  // GIF включается ТОЛЬКО по кнопке «Анимация / Танец»
+  useEffect(() => { setMode('art') }, [bot.id, canAnim])
 
   const onMove = (e: React.PointerEvent) => {
     const r = ref.current?.getBoundingClientRect()
@@ -200,7 +201,7 @@ export function CardModal({ manifest, bot, onClose, isNew, onNext }: {
           className="card-3d relative mx-auto w-[290px] sm:w-[340px] aspect-[3/4.4]"
           style={{ transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}
         >
-          <HoloFrame media={media} mode={hasBoth(media) ? mode : 'art'} className="w-full h-full">
+          <HoloFrame media={media} mode={hasBoth(media) ? mode : 'art'} sparkles={false} className="w-full h-full">
             <div className="foil-rainbow" />
             {/* шапка карты */}
             <div className="absolute top-2 inset-x-2 z-10 flex items-center justify-between">
@@ -287,9 +288,21 @@ export function CutsceneModal({ manifest, partner, boss, onDone }: {
   })), [])
 
   return (
-    <div className={cn('fixed inset-0 z-[60] overflow-hidden bg-[#07021a]', phase === 2 && 'shake-hard')}>
+    <div
+      className={cn('fixed inset-0 z-[60] overflow-hidden', phase === 2 && 'shake-hard')}
+      style={{ background: 'radial-gradient(90% 70% at 50% 42%, #331177 0%, #1b0a4d 45%, #07021a 100%)' }}
+    >
+      {/* энергетические кольца арены */}
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vmin] h-[120vmin] rounded-full arena-ring opacity-30" />
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vmin] h-[80vmin] rounded-full arena-ring opacity-40" style={{ animationDelay: '-1s' }} />
       {/* спидлайны */}
       {(phase === 1 || phase === 3) && <div className="absolute inset-0 speedlines" />}
+      {/* встречный титр */}
+      {phase <= 1 && (
+        <div className="absolute inset-0 grid place-items-center pointer-events-none">
+          <span className="font-display text-6xl sm:text-8xl text-yellow-200 text-stroke-dark animate-pulse">VS</span>
+        </div>
+      )}
       {/* вспышки */}
       {phase >= 2 && <div className="absolute inset-0 bg-white/10 animate-pulse" />}
 
@@ -299,7 +312,7 @@ export function CutsceneModal({ manifest, partner, boss, onDone }: {
         phase === 1 && 'scale-110 translate-x-0',
         phase >= 2 && 'translate-x-[6vw] scale-105',
         phase === 4 && 'translate-x-0 scale-90 opacity-80')}>
-        <HoloFrame media={pMedia} mode="anim" className="w-full h-full" fancy={false} />
+        <HoloFrame media={pMedia} mode="art" className="w-full h-full" fancy={false} />
         <div className="text-center font-display text-cyan-200 text-stroke-dark mt-1">{partner.name}</div>
       </div>
       <div className={cn('absolute right-[4%] top-1/2 -translate-y-1/2 w-[38vmin] h-[38vmin] transition-all duration-700',
@@ -307,7 +320,7 @@ export function CutsceneModal({ manifest, partner, boss, onDone }: {
         phase === 1 && 'scale-110 translate-x-0',
         phase >= 2 && '-translate-x-[6vw] scale-105',
         phase === 4 && 'scale-[.2] rotate-[720deg] opacity-0 transition-all duration-[1600ms]')}>
-        <HoloFrame media={bMedia} mode="anim" className="w-full h-full" fancy={false} />
+        <HoloFrame media={bMedia} mode="art" className="w-full h-full" fancy={false} />
         <div className="text-center font-display text-rose-300 text-stroke-dark mt-1">{boss.name}</div>
       </div>
 

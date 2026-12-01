@@ -11,8 +11,8 @@ interface Props {
   booming: Set<number>
   spawning: Set<number>
   cracking: Set<number>
-  media: MediaEntry            // арт напарника ПОД сеткой
-  revealRatio: number          // 0..1 — сколько пластин разбито (для яркости фона)
+  media: MediaEntry            // арт напарника (показывается только после победы)
+  revealed: boolean            // уровень выполнен — открыть арт под сеткой
   onCellDown: (i: number, e: React.PointerEvent) => void
   onCellEnter: (i: number, e: React.PointerEvent) => void
   onBoardUp: () => void
@@ -23,16 +23,22 @@ const CW = 100 / COLS
 const CH = 100 / ROWS
 
 /**
- * Поле матч-3: настоящий кардбот под сеткой, сверху — энерго-пластины
- * (frosted, backdrop-blur 16px) и глянцевые 3D-гемы.
- * Гемы позиционируются по id клетки, поэтому свапы и падения анимируются.
+ * Поле матч-3 в стиле Royal Match: чистые тёмные сланцевые клетки (шахматка),
+ * сверху — сочные 3D-гемы и энерго-пластины. Фоновая картинка НЕ просвечивает
+ * сквозь клетки: арт напарника открывается только после победы уровня.
  */
-function BoardView({ board, selected, hint, booming, spawning, cracking, media, revealRatio, onCellDown, onCellEnter, onBoardUp, shakeKey }: Props) {
+function BoardView({ board, selected, hint, booming, spawning, cracking, media, revealed, onCellDown, onCellEnter, onBoardUp, shakeKey }: Props) {
   const art = media.art || media.avatar || ''
   const [shaking, setShaking] = useState(false)
   const lastDrag = useRef(-1)
+  useEffect(() => {
+    if (!shakeKey) return
+    setShaking(true)
+    const t = setTimeout(() => setShaking(false), 320)
+    return () => clearTimeout(t)
+  }, [shakeKey])
+
   const onDragMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === 'mouse' && e.buttons === 0) return
     if (e.pointerType !== 'touch' && e.buttons === 0) return
     const rect = e.currentTarget.getBoundingClientRect()
     const c = Math.min(COLS - 1, Math.max(0, Math.floor(((e.clientX - rect.left) / rect.width) * COLS)))
@@ -43,17 +49,12 @@ function BoardView({ board, selected, hint, booming, spawning, cracking, media, 
       onCellEnter(i, e)
     }
   }
-  useEffect(() => {
-    if (!shakeKey) return
-    setShaking(true)
-    const t = setTimeout(() => setShaking(false), 320)
-    return () => clearTimeout(t)
-  }, [shakeKey])
+
   return (
     <div
       className={cn(
-        'relative aspect-square w-full rounded-2xl overflow-hidden no-select',
-        'border-[3px] border-cyan-200/70 shadow-[0_0_0_5px_rgba(34,230,255,.25),0_18px_50px_rgba(0,0,0,.6),inset_0_0_40px_rgba(0,0,0,.5)]',
+        'relative aspect-square w-full rounded-2xl overflow-hidden no-select bg-[#0d1526]',
+        'border-[3px] border-cyan-200/60 shadow-[0_0_0_5px_rgba(34,230,255,.2),0_18px_50px_rgba(0,0,0,.65),inset_0_0_40px_rgba(0,0,0,.6)]',
         shaking && 'shake-soft',
       )}
       style={{ touchAction: 'none' }}
@@ -62,22 +63,38 @@ function BoardView({ board, selected, hint, booming, spawning, cracking, media, 
       onPointerMove={onDragMove}
       onPointerCancel={() => { lastDrag.current = -1; onBoardUp() }}
     >
-      {/* настоящий кардбот под сеткой */}
-      <div className="absolute inset-0 bg-[#0a0526]">
-        <div
-          className="absolute inset-[-8%] bg-cover bg-center"
-          style={{ backgroundImage: `url("${art}")`, filter: `blur(${7 - revealRatio * 7}px) brightness(${0.48 + revealRatio * 0.42}) saturate(1.25)` }}
-        />
+      {/* чистые сланцевые клетки-шахматка */}
+      {board.map((_, i) => {
+        const r = Math.floor(i / COLS)
+        const c = i % COLS
+        return (
+          <div
+            key={`tile-${i}`}
+            className="cell-tile"
+            style={{
+              position: 'absolute',
+              left: `${c * CW}%`,
+              top: `${r * CH}%`,
+              width: `${CW}%`,
+              height: `${CH}%`,
+              background: (r + c) % 2 === 0 ? 'rgba(15, 23, 42, 0.92)' : 'rgba(30, 41, 59, 0.92)',
+            }}
+          />
+        )
+      })}
+
+      {/* арт напарника — только когда уровень выполнен */}
+      {revealed && (
         <img
           src={art}
           alt=""
           draggable={false}
-          className="absolute inset-0 w-full h-full object-contain"
-          style={{ filter: `drop-shadow(0 6px 14px rgba(0,0,0,.7)) brightness(${0.66 + revealRatio * 0.44})`, opacity: 0.62 + revealRatio * 0.38 }}
+          className="absolute inset-0 w-full h-full object-contain animate-[gemSpawn_.5s_ease] z-[1]"
+          style={{ filter: 'drop-shadow(0 0 24px rgba(124,245,255,.8)) saturate(1.2)' }}
         />
-      </div>
+      )}
 
-      {/* энерго-пластины (слой под гемами) */}
+      {/* энерго-пластины (поверх гемов, без «плюсов») */}
       {board.map((cell, i) =>
         cell.ice > 0 ? (
           <div
@@ -89,13 +106,13 @@ function BoardView({ board, selected, hint, booming, spawning, cracking, media, 
               top: `${Math.floor(i / COLS) * CH}%`,
               width: `${CW}%`,
               height: `${CH}%`,
-              opacity: cell.ice === 2 ? 1 : 0.8,
+              opacity: cell.ice === 2 ? 1 : 0.82,
             }}
           />
         ) : null,
       )}
 
-      {/* гемы (слой сверху, key = id клетки для плавных перемещений) */}
+      {/* гемы (key = id клетки: свапы и падения анимируются) */}
       {board.map((cell, i) =>
         cell.c >= 0 || cell.sp ? (
           <div
@@ -125,7 +142,7 @@ function BoardView({ board, selected, hint, booming, spawning, cracking, media, 
       )}
 
       {/* голо-блик по контуру поля */}
-      <div className="pointer-events-none absolute inset-0 rounded-2xl holo-sheen opacity-50" style={{ zIndex: 6 }} />
+      <div className="pointer-events-none absolute inset-0 rounded-2xl holo-sheen opacity-40" style={{ zIndex: 6 }} />
     </div>
   )
 }

@@ -6,8 +6,10 @@ interface Props {
   media: MediaEntry
   mode?: 'art' | 'anim'
   className?: string
-  /** показывать искры и голо-блик */
+  /** показывать голо-блик */
   fancy?: boolean
+  /** плавающие искры-звёздочки */
+  sparkles?: boolean
   children?: React.ReactNode
   imgClassName?: string
 }
@@ -16,7 +18,7 @@ interface Props {
  * Dual-Layer Hologram Frame: сзади — та же картинка cover + blur(20px) brightness(.65),
  * спереди — хрустящий оригинал contain + тень + металлический кант + фольга + искры.
  */
-export default function HoloFrame({ media, mode = 'art', className, fancy = true, children, imgClassName }: Props) {
+export default function HoloFrame({ media, mode = 'art', className, fancy = true, sparkles = true, children, imgClassName }: Props) {
   const art = media.art || media.avatar || ''
   const front = mode === 'anim' && media.anim ? media.anim : art
   const sparks = useMemo(
@@ -43,7 +45,7 @@ export default function HoloFrame({ media, mode = 'art', className, fancy = true
         <div className="holo-front grid place-items-center text-4xl">🤖</div>
       )}
       {fancy && <div className="holo-sheen" />}
-      {fancy && sparks.map((s, i) => (
+      {fancy && sparkles && sparks.map((s, i) => (
         <span key={i} className="holo-sparkle" style={s} />
       ))}
       {children}

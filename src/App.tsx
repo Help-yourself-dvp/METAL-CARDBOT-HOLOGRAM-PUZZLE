@@ -3,6 +3,7 @@ import ArenaBackdrop from './components/ArenaBackdrop'
 import BoardView from './components/BoardView'
 import BossPanel from './components/BossPanel'
 import BoostersBar, { type BoosterSlot } from './components/BoostersBar'
+import CrystalFrame from './components/CrystalFrame'
 import Hud from './components/Hud'
 import { AlbumModal, CardModal, CutsceneModal, LowEnergyModal, PauseModal, StartModal } from './components/Modals'
 import { LEVELS, OBJECTIVE_TEXT } from './data/levels'
@@ -69,6 +70,7 @@ export default function App() {
   const [cracking, setCracking] = useState<Set<number>>(new Set())
   const [shakeKey, setShakeKey] = useState(0)
   const [busy, setBusy] = useState(false)
+  const [revealed, setRevealed] = useState(false)
   const [charges, setCharges] = useState<Record<string, number>>({})
   const [popups, setPopups] = useState<Popup[]>([])
 
@@ -105,7 +107,10 @@ export default function App() {
     return n
   }, [board])
   const iceStart = levelDef.ice
-  const revealRatio = iceStart > 0 ? 1 - Math.min(1, iceTotal / iceStart) : 0.5
+  const progress =
+    levelDef.objective === 'ICE_REVEAL' ? (iceStart > 0 ? 1 - Math.min(1, iceTotal / iceStart) : 1) :
+    levelDef.objective === 'BOSS_DUEL' ? 1 - Math.max(0, bossHp) / bossHpMax :
+    Math.min(1, coresGot / levelDef.cores)
 
   /* ---------------- запуск уровня ---------------- */
   const startLevel = useCallback((n: number, difficulty?: Difficulty) => {
@@ -131,6 +136,7 @@ export default function App() {
     setModal(null)
     setCutscene(false)
     setCardView(null)
+    setRevealed(false)
     setScreen('play')
     sound.playClick()
   }, [save.difficulty])
@@ -282,7 +288,8 @@ export default function App() {
       captured: s.captured.includes(def.boss) ? s.captured : [...s.captured, def.boss],
     }))
     sound.playVictoryFanfare()
-    setTimeout(() => setCutscene(true), 500)
+    setRevealed(true)
+    setTimeout(() => setCutscene(true), 1500)
   }, [level, save.difficulty])
 
   useEffect(() => {
@@ -484,24 +491,28 @@ export default function App() {
           <BossPanel bot={boss} media={bMedia} hp={bossHp} maxHp={bossHpMax} hitSignal={hitSignal} objectiveLabel={objLabel} />
 
           <div
-            ref={boardWrapRef}
-            className="w-full"
-            style={{ width: 'min(94vw, 480px, max(250px, calc(100dvh - 386px)))' }}
+            className="flex w-full items-stretch gap-2"
+            style={{ width: 'min(96vw, 560px, max(300px, calc(100dvh - 396px)))' }}
           >
-            <BoardView
-              board={board}
-              selected={selected}
-              hint={hint}
-              booming={booming}
-              spawning={spawning}
-              cracking={cracking}
-              media={pMedia}
-              revealRatio={revealRatio}
-              onCellDown={onCellDown}
-              onCellEnter={onCellEnter}
-              onBoardUp={() => { pressed.current = null }}
-              shakeKey={shakeKey}
-            />
+            <div ref={boardWrapRef} className="min-w-0 flex-1">
+              <BoardView
+                board={board}
+                selected={selected}
+                hint={hint}
+                booming={booming}
+                spawning={spawning}
+                cracking={cracking}
+                media={pMedia}
+                revealed={revealed}
+                onCellDown={onCellDown}
+                onCellEnter={onCellEnter}
+                onBoardUp={() => { pressed.current = null }}
+                shakeKey={shakeKey}
+              />
+            </div>
+            <div className="w-[70px] sm:w-[102px] shrink-0">
+              <CrystalFrame media={pMedia} progress={progress} done={revealed} title={partner.name} />
+            </div>
           </div>
 
           {/* canvas эффектов поверх колонки */}
