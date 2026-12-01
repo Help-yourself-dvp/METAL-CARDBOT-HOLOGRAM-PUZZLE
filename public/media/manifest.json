@@ -1,0 +1,270 @@
+{
+  "generatedAt": "2026-12-01T07:45:08.626349Z",
+  "arts": {
+    "bluecop": {
+      "art": "/media/art/bluecop.webp",
+      "avatar": "/media/avatar/bluecop.webp",
+      "source": "/images/MC3 Блю Коп.jpg"
+    },
+    "blayon": {
+      "art": "/media/art/blayon.webp",
+      "avatar": "/media/avatar/blayon.webp",
+      "source": "/images/MC4 Блейон.jpg"
+    },
+    "hornet": {
+      "art": "/media/art/hornet.webp",
+      "avatar": "/media/avatar/hornet.webp",
+      "source": "/images/MC5 Фантом Хорнет.jpg"
+    },
+    "muscle": {
+      "art": "/media/art/muscle.webp",
+      "avatar": "/media/avatar/muscle.webp",
+      "source": "/images/MC6 Маслхайд.jpg"
+    },
+    "guardy": {
+      "art": "/media/art/guardy.webp",
+      "avatar": "/media/avatar/guardy.webp",
+      "source": "/images/MC7 Knight.jpg"
+    },
+    "blastrain": {
+      "art": "/media/art/blastrain.webp",
+      "avatar": "/media/avatar/blastrain.webp",
+      "source": "/images/MC8 Бласттрейн.jpg"
+    },
+    "heavyiron": {
+      "art": "/media/art/heavyiron.webp",
+      "avatar": "/media/avatar/heavyiron.webp",
+      "source": "/images/MC2.jpg"
+    },
+    "heavyiron-2": {
+      "art": "/media/art/heavyiron-2.webp",
+      "avatar": "/media/avatar/heavyiron-2.webp",
+      "source": "/images/MC9 Metal Cardbot W.jpg"
+    }
+  },
+  "anims": {
+    "bluecop": {
+      "anim": "/media/anim/bluecop.webp",
+      "gif": "/media/anim/bluecop.gif",
+      "animSmall": "/media/anim-sm/bluecop.gif",
+      "art": "/media/art/bluecop.webp",
+      "avatar": "/media/avatar/bluecop.webp",
+      "source": "/images/Blue cop - metal-cardbot-mcb.gif",
+      "frames": 36
+    },
+    "shadowx": {
+      "anim": "/media/anim/shadowx.webp",
+      "gif": "/media/anim/shadowx.gif",
+      "animSmall": "/media/anim-sm/shadowx.gif",
+      "art": "/media/art/shadowx.webp",
+      "avatar": "/media/avatar/shadowx.webp",
+      "source": "/images/metal-cardbot-mcb 2.gif",
+      "frames": 36
+    },
+    "phoenix": {
+      "anim": "/media/anim/phoenix.webp",
+      "gif": "/media/anim/phoenix.gif",
+      "animSmall": "/media/anim-sm/phoenix.gif",
+      "art": "/media/art/phoenix.webp",
+      "avatar": "/media/avatar/phoenix.webp",
+      "source": "/images/metal-cardbot-mcb 6.gif",
+      "frames": 36
+    },
+    "buffalo": {
+      "anim": "/media/anim/buffalo.webp",
+      "gif": "/media/anim/buffalo.gif",
+      "animSmall": "/media/anim-sm/buffalo.gif",
+      "art": "/media/art/buffalo.webp",
+      "avatar": "/media/avatar/buffalo.webp",
+      "source": "/images/metal-cardbot-mcb 7.gif",
+      "frames": 36
+    },
+    "redblitz": {
+      "anim": "/media/anim/redblitz.webp",
+      "gif": "/media/anim/redblitz.gif",
+      "animSmall": "/media/anim-sm/redblitz.gif",
+      "art": "/media/art/redblitz.webp",
+      "avatar": "/media/avatar/redblitz.webp",
+      "source": "/images/metal-cardbot-mcb 9.gif",
+      "frames": 36
+    },
+    "dexter": {
+      "anim": "/media/anim/dexter.webp",
+      "gif": "/media/anim/dexter.gif",
+      "animSmall": "/media/anim-sm/dexter.gif",
+      "art": "/media/art/dexter.webp",
+      "avatar": "/media/avatar/dexter.webp",
+      "source": "/images/metal-cardbot-mcb 10.gif",
+      "frames": 36
+    },
+    "ambler": {
+      "anim": "/media/anim/ambler.webp",
+      "gif": "/media/anim/ambler.gif",
+      "animSmall": "/media/anim-sm/ambler.gif",
+      "art": "/media/art/ambler.webp",
+      "avatar": "/media/avatar/ambler.webp",
+      "source": "/images/metal-cardbot-mecha 3.gif",
+      "frames": 36
+    },
+    "muscle": {
+      "anim": "/media/anim/muscle.webp",
+      "gif": "/media/anim/muscle.gif",
+      "animSmall": "/media/anim-sm/muscle.gif",
+      "art": "/media/art/muscle.webp",
+      "avatar": "/media/avatar/muscle.webp",
+      "source": "/images/metal-cardbot-mecha 4.gif",
+      "frames": 36
+    },
+    "heavyiron": {
+      "anim": "/media/anim/heavyiron.webp",
+      "gif": "/media/anim/heavyiron.gif",
+      "animSmall": "/media/anim-sm/heavyiron.gif",
+      "art": "/media/art/heavyiron.webp",
+      "avatar": "/media/avatar/heavyiron.webp",
+      "source": "/images/metal-cardbot-mecha 5.gif",
+      "frames": 36
+    },
+    "ambler-2": {
+      "anim": "/media/anim/ambler-2.webp",
+      "gif": "/media/anim/ambler-2.gif",
+      "animSmall": "/media/anim-sm/ambler-2.gif",
+      "art": null,
+      "avatar": "/media/avatar/ambler-2.webp",
+      "source": "/images/metal-cardbot-mecha 8.gif",
+      "frames": 36
+    }
+  },
+  "posters": {
+    "intro": "/media/poster/intro.webp",
+    "intro2": "/media/poster/intro2.webp",
+    "faces": "/media/poster/faces.webp"
+  },
+  "sources": [
+    {
+      "file": "Blue cop - metal-cardbot-mcb.gif",
+      "url": "/images/Blue cop - metal-cardbot-mcb.gif",
+      "known": true,
+      "kind": "anim"
+    },
+    {
+      "file": "Intro screen 2.jpg",
+      "url": "/images/Intro screen 2.jpg",
+      "known": true,
+      "kind": "art"
+    },
+    {
+      "file": "Intro screen.jpg",
+      "url": "/images/Intro screen.jpg",
+      "known": true,
+      "kind": "art"
+    },
+    {
+      "file": "MC1.jpg",
+      "url": "/images/MC1.jpg",
+      "known": true,
+      "kind": "art"
+    },
+    {
+      "file": "MC2.jpg",
+      "url": "/images/MC2.jpg",
+      "known": true,
+      "kind": "art"
+    },
+    {
+      "file": "MC3 Блю Коп.jpg",
+      "url": "/images/MC3 Блю Коп.jpg",
+      "known": true,
+      "kind": "art"
+    },
+    {
+      "file": "MC4 Блейон.jpg",
+      "url": "/images/MC4 Блейон.jpg",
+      "known": true,
+      "kind": "art"
+    },
+    {
+      "file": "MC5 Фантом Хорнет.jpg",
+      "url": "/images/MC5 Фантом Хорнет.jpg",
+      "known": true,
+      "kind": "art"
+    },
+    {
+      "file": "MC6 Маслхайд.jpg",
+      "url": "/images/MC6 Маслхайд.jpg",
+      "known": true,
+      "kind": "art"
+    },
+    {
+      "file": "MC7 Knight.jpg",
+      "url": "/images/MC7 Knight.jpg",
+      "known": true,
+      "kind": "art"
+    },
+    {
+      "file": "MC8 Бласттрейн.jpg",
+      "url": "/images/MC8 Бласттрейн.jpg",
+      "known": true,
+      "kind": "art"
+    },
+    {
+      "file": "MC9 Metal Cardbot W.jpg",
+      "url": "/images/MC9 Metal Cardbot W.jpg",
+      "known": true,
+      "kind": "art"
+    },
+    {
+      "file": "metal-cardbot-mcb 10.gif",
+      "url": "/images/metal-cardbot-mcb 10.gif",
+      "known": true,
+      "kind": "anim"
+    },
+    {
+      "file": "metal-cardbot-mcb 2.gif",
+      "url": "/images/metal-cardbot-mcb 2.gif",
+      "known": true,
+      "kind": "anim"
+    },
+    {
+      "file": "metal-cardbot-mcb 6.gif",
+      "url": "/images/metal-cardbot-mcb 6.gif",
+      "known": true,
+      "kind": "anim"
+    },
+    {
+      "file": "metal-cardbot-mcb 7.gif",
+      "url": "/images/metal-cardbot-mcb 7.gif",
+      "known": true,
+      "kind": "anim"
+    },
+    {
+      "file": "metal-cardbot-mcb 9.gif",
+      "url": "/images/metal-cardbot-mcb 9.gif",
+      "known": true,
+      "kind": "anim"
+    },
+    {
+      "file": "metal-cardbot-mecha 3.gif",
+      "url": "/images/metal-cardbot-mecha 3.gif",
+      "known": true,
+      "kind": "anim"
+    },
+    {
+      "file": "metal-cardbot-mecha 4.gif",
+      "url": "/images/metal-cardbot-mecha 4.gif",
+      "known": true,
+      "kind": "anim"
+    },
+    {
+      "file": "metal-cardbot-mecha 5.gif",
+      "url": "/images/metal-cardbot-mecha 5.gif",
+      "known": true,
+      "kind": "anim"
+    },
+    {
+      "file": "metal-cardbot-mecha 8.gif",
+      "url": "/images/metal-cardbot-mecha 8.gif",
+      "known": true,
+      "kind": "anim"
+    }
+  ]
+}
